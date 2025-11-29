@@ -1,0 +1,20 @@
+Como desenvolvedor vamos criar uma aplicação para validação estatística de dados de renda fixa dos clientes, para tal vamos selecionar as posições novas do dia e comparar com o histórico, esse histórico vai ser recuperado de acordo com o tipo, indexador e data de vencimento, a data deve ser uma aproximação, entre seis meses a mais ou menos, com os dados em memoria vamos validar com a formula maharalobis que é mais adequada para dados financeiros, vamos comparar preço curva, preço mercado, taxa de juros mercado e taxa de juros curva. Caso a distancia esteja acima do limite, vamos pegar todos os dados tanto da nova posição como o histórico e integrar com uma LLM para fazer uma analises dos dados, se a LLM devolver que tem um erro, vamos enviar um e-mail para analises humana e o registro que pode estar com alguma divergência vamos gravar num banco de dados. 
+
+Tecnologias utilizadas, aplicação em C#, banco  de dados postresql, LLM será uma integração com azure
+Para a arquitetura vamos utilizar o design CQRS, com separação de camadas em projetos.
+
+Fluxo: 
+1 - Recuperar as posições novas recebendo a data como parâmetro
+2 - Recuperar o histórico recebendo como parâmetro, tipo, indexador e data de vencimento
+3 - Fazer os cálculos com a formula mahalarobis e fazer as comparações de distancia
+4 - Caso estiver acima do limite integrar com o azure para realizar envio para LLM
+5 - Caso o retorno seja positivo realizar integração com sistema de envio de e-mail
+6 - Gravar registro com divergência no banco de dados, com os dados comparados além da distancia e o retorno da LLM
+
+Para cada passo vamos utilizar o pattern chaing of responsabilites na camada de aplicação, sendo chamado pelo Handler correspondente, a configuração das chamadas dos passos chaing of resposabilites faremos com o pattern Fabric numa classe separada.
+
+Na camada de infraestrutura vamos ter os dados de acesso ao banco, a integração com o LLM com azure e o envio de email que vamos utilizar integração do azure também
+
+Na camada Core, vamos adicionar os contratos das classes necessárias, entidades e extensões necessárias
+
+A aplicação sera um worker com um backgrounservice que fara a criação do comando e a chamada do handler, no comando vai ter uma propriedade que ser a data adicionada no backgroudservice, uma segunda propriedade chamda de limite será adicionada utilizando um decorator do handler utilizando a biblioteca Scrutor, o decorator terá acesso ao banco onde vai recuperar o valor do limite que será parametrizado numa tabela de parâmetros

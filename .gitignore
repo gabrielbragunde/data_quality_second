@@ -1,0 +1,83 @@
+# Visual Studio / .NET gitignore
+
+## Build folders
+[Bb]in/
+[Oo]bj/
+[BuildHost*
+
+## Visual Studio files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Rider
+.idea/
+*.sln.iml
+
+## Visual Studio Code
+.vscode/
+
+## NuGet
+*.nupkg
+**/packages/*
+!**/packages/build/
+*.snupkg
+project.assets.json
+.nuget/
+
+## Build output
+*.dll
+*.exe
+*.cache
+*.ilk
+*.pdb
+*.ipdb
+*.obj
+
+## Test results
+TestResults/
+
+## Logs
+*.log
+
+## R#
+_ReSharper*/
+*.DotSettings.user
+
+## Coverage
+*.coverage
+*.coveragexml
+
+## Database files
+*.mdf
+*.ldf
+
+# User-specific files
+*.userprefs
+
+# Others
+*.vspscc
+*.vssscc
+
+# Ignore publish output
+publish/
+
+# ASP.NET temporary files
+Temporary ASP.NET Files/
+
+# Azure Functions
+.local.settings.json
+
+# macOS
+.DS_Store
+
+# npm
+node_modules/
+
+# JetBrains Rider workspace
+.idea/
+
+# End of file
+
